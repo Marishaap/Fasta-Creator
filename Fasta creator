@@ -1,0 +1,193 @@
+setwd("C:/Users/mbilir/Documents/NOVO-NOVO-EF-SRG-ELF-REGION-SUBSET/NOVO-NOVO-EF-SRG-ELF-REGION-SUBSET/ELF-REGION-BAM")
+
+library(Rsamtools)
+library(Biostrings)
+library(GenomicRanges)
+
+
+bams <- c(
+  "ELF_LAB_CODE_02.bam",
+  "ELF_LAB_CODE_03.bam",
+  "ELF_LAB_CODE_04.bam", 
+  "ELF_LAB_CODE_05.bam",
+  "ELF_LAB_CODE_06.bam",
+  "ELF_LAB_CODE_07.bam",
+  "ELF_LAB_CODE_08.bam",
+  "ELF_LAB_CODE_09.bam",
+  "ELF_LAB_CODE_10.bam",
+  "ELF_LAB_CODE_11.bam",
+  "ELF_LAB_CODE_12.bam",
+  "ELF_LAB_CODE_13.bam",
+  "ELF_LAB_CODE_14.bam",
+  "ELF_LAB_CODE_15.bam",
+  "ELF_LAB_CODE_16.bam",
+  "ELF_LAB_CODE_17.bam",
+  "ELF_LAB_CODE_18.bam",
+  "ELF_LAB_CODE_20.bam",
+  "ELF_LAB_CODE_21.bam",
+  "ELF_LAB_CODE_23.bam",
+  "ELF_LAB_CODE_24.bam",
+  "ELF_LAB_CODE_26.bam",
+  "ELF_LAB_CODE_27.bam",
+  "ELF_LAB_CODE_28.bam",
+  "ELF_LAB_CODE_29.bam",
+  "ELF_LAB_CODE_30.bam",
+  "ELF_LAB_CODE_31.bam",
+  "ELF_LAB_CODE_32.bam",
+  "ELF_LAB_CODE_33.bam",
+  "ELF_LAB_CODE_34.bam",
+  "ELF_LAB_CODE_35.bam",
+  "ELF_LAB_CODE_36.bam",
+  "ELF_LAB_CODE_37.bam",
+  "ELF_LAB_CODE_38.bam",
+  "ELF_LAB_CODE_39.bam",
+  "ELF_LAB_CODE_40.bam",
+  "ELF_LAB_CODE_41.bam",
+  "ELF_LAB_CODE_42.bam",
+  "ELF_LAB_CODE_43.bam",
+  "ELF_LAB_CODE_44.bam",
+  "ELF_LAB_CODE_46.bam",
+  "ELF_LAB_CODE_47.bam",
+  "ELF_LAB_CODE_49.bam",
+  "ELF_LAB_CODE_50.bam",
+  "ELF_LAB_CODE_51.bam",
+  "ELF_LAB_CODE_52.bam",
+  "ELF_LAB_CODE_53.bam",
+  "ELF_LAB_CODE_54.bam",
+  "ELF_LAB_CODE_55.bam",
+  "ELF_LAB_CODE_56.bam",
+  "ELF_LAB_CODE_57.bam",
+  "ELF_LAB_CODE_58.bam",
+  "ELF_LAB_CODE_59.bam",
+  "ELF_LAB_CODE_60.bam",
+  "ELF_LAB_CODE_61.bam",
+  "ELF_LAB_CODE_63.bam",
+  "ELF_LAB_CODE_65.bam"
+)
+
+map <- c(
+  "ELF_LAB_CODE_02" = "8pc",
+  "ELF_LAB_CODE_03" = "E-1",
+  "ELF_LAB_CODE_04" = "E-3",
+  "ELF_LAB_CODE_05" = "E-7",
+  "ELF_LAB_CODE_06" = "E-9",
+  "ELF_LAB_CODE_07" = "E-12",
+  "ELF_LAB_CODE_08" = "E-14",
+  "ELF_LAB_CODE_09" = "E-22",
+  "ELF_LAB_CODE_10" = "E-35",
+  "ELF_LAB_CODE_11" = "E-49",
+  "ELF_LAB_CODE_12" = "E-50",
+  "ELF_LAB_CODE_13" = "E-63",
+  "ELF_LAB_CODE_14" = "E-64",
+  "ELF_LAB_CODE_15" = "E-73",
+  "ELF_LAB_CODE_16" = "E-76",
+  "ELF_LAB_CODE_17" = "E-77",
+  "ELF_LAB_CODE_18" = "E-78",
+  "ELF_LAB_CODE_20" = "E-80",
+  "ELF_LAB_CODE_21" = "E-82",
+  "ELF_LAB_CODE_23" = "NEA-15",
+  "ELF_LAB_CODE_24" = "NEA-16",
+  "ELF_LAB_CODE_26" = "NEA-20",
+  "ELF_LAB_CODE_27" = "NEA-21",
+  "ELF_LAB_CODE_28" = "NEA-22",
+  "ELF_LAB_CODE_29" = "NEA-23",
+  "ELF_LAB_CODE_30" = "NEA-54",
+  "ELF_LAB_CODE_31" = "NEA-55",
+  "ELF_LAB_CODE_32" = "E-84",
+  "ELF_LAB_CODE_33" = "E-85",
+  "ELF_LAB_CODE_34" = "E-86",
+  "ELF_LAB_CODE_35" = "E-87",
+  "ELF_LAB_CODE_36" = "E-88",
+  "ELF_LAB_CODE_37" = "E-89",
+  "ELF_LAB_CODE_38" = "E-90",
+  "ELF_LAB_CODE_39" = "E-91",
+  "ELF_LAB_CODE_40" = "E-92",
+  "ELF_LAB_CODE_41" = "E-93",
+  "ELF_LAB_CODE_42" = "E-94",
+  "ELF_LAB_CODE_43" = "E-95",
+  "ELF_LAB_CODE_44" = "E-96",
+  "ELF_LAB_CODE_46" = "E-98",
+  "ELF_LAB_CODE_47" = "E-99",
+  "ELF_LAB_CODE_49" = "E-101",
+  "ELF_LAB_CODE_50" = "E-102",
+  "ELF_LAB_CODE_51" = "E-103",
+  "ELF_LAB_CODE_52" = "E-104",
+  "ELF_LAB_CODE_53" = "E-105",
+  "ELF_LAB_CODE_54" = "E-106",
+  "ELF_LAB_CODE_55" = "E-107",
+  "ELF_LAB_CODE_56" = "E-108",
+  "ELF_LAB_CODE_57" = "E-109",
+  "ELF_LAB_CODE_58" = "E-110",
+  "ELF_LAB_CODE_59" = "E-111",
+  "ELF_LAB_CODE_60" = "E-112",
+  "ELF_LAB_CODE_61" = "E-113",
+  "ELF_LAB_CODE_63" = "E-115",
+  "ELF_LAB_CODE_65" = "E-117"
+)
+
+region <- GRanges(
+  seqnames = "ptg000005l",
+  ranges   = IRanges(start = 847604, end = 849518)
+)
+
+make_consensus <- function(bamfile, region) {
+  pile <- pileup(
+    file = bamfile,
+    index = paste0(bamfile, ".bai"),
+    scanBamParam = ScanBamParam(which = region),
+    pileupParam = PileupParam(
+      distinguish_strands = FALSE,
+      distinguish_nucleotides = TRUE,
+      min_base_quality = 0,
+      max_depth = 1e6
+    )
+  )
+  
+  pos <- seq(start(region), end(region))
+  
+  if (nrow(pile) == 0) {
+    return(DNAString(paste(rep("N", length(pos)), collapse = "")))
+  }
+  
+  seq_vec <- sapply(pos, function(p) {
+    x <- subset(pile, pos == p)
+    
+    # alles uppercase maken
+    x$nucleotide <- toupper(x$nucleotide)
+    
+    # als er A/C/G/T is → kies die
+    if (any(x$nucleotide %in% c("A","C","G","T"))) {
+      x2 <- x[x$nucleotide %in% c("A","C","G","T"), ]
+      b <- x2$nucleotide[which.max(x2$count)]
+      return(b)
+    }
+    
+    # anders (alleen '-' of andere symbolen) → N
+    return("N")
+  })
+  
+  DNAString(paste(seq_vec, collapse = ""))
+}
+
+seq_list <- list()
+
+for (bam in bams) {
+  cat("Processing:", bam, "\n")
+  
+  seq <- make_consensus(bam, region)
+  
+  if (all(as.character(seq) == "N")) {
+    cat("  ⚠️  No coverage in", bam, "→ skipped\n")
+    next
+  }
+  
+  #idx <- as.numeric(sub("ELF_LAB_CODE_(\\d+)\\.bam", "\\1", bam))
+  sample_id <- sub("\\.bam$", "", bam)
+  new_name <- map[sample_id]
+  
+  seq_list[[new_name]] <- seq
+}
+
+seqs <- DNAStringSet(seq_list)
+
+writeXStringSet(seqs, "TefA_region_all_isolates_new.fasta", width = 60)
